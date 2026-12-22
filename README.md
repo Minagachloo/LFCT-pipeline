@@ -1,6 +1,4 @@
-# LFCT-Pipeline: A Pipeline for the Low-Frame-Rate Cell Tracking Benchmark Dataset
-
-This repository accompanies the paper **LFCT: A Benchmark Dataset for Low-Frame-Rate Cell Tracking in Long-Term Live-Cell Microscopy**.
+# LFCT: A Benchmark Dataset for Low-Frame-Rate Cell Tracking in Long-Term Live-Cell Microscopy
 
 ## Overview
 
@@ -22,7 +20,7 @@ This repository contains the pipeline that prepares the dataset from the raw Tra
 
 ## Dataset Access
 
-- **Zenodo (v2, current):** https://doi.org/10.5281/zenodo.25428119 — the 20× sequences described in our paper.
+- **Zenodo (v2):** https://doi.org/10.5281/zenodo.25428119 — the 20× sequences described in our paper.
 - **Zenodo (v1):** https://doi.org/10.5281/zenodo.20186357 — the earlier version, which also includes 10× sequences.
 - **Project website:** https://davislab.github.io/LFCT-dataset — browse each cell line and download individual sequences.
 
