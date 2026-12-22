@@ -1,5 +1,7 @@
 # LFCT-Pipeline: A Pipeline for the Low-Frame-Rate Cell Tracking Benchmark Dataset
 
+This repository accompanies the paper **LFCT: A Benchmark Dataset for Low-Frame-Rate Cell Tracking in Long-Term Live-Cell Microscopy**.
+
 ## Overview
 
 LFCT (Low-Frame-Rate Cell Tracking) is a benchmark dataset for cell tracking under low-frame-rate imaging. The dataset covers four cell lines:
