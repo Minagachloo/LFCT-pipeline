@@ -9,7 +9,7 @@ LFCT (Low-Frame-Rate Cell Tracking) is a benchmark dataset for cell tracking und
 - HEK293T
 - U87
 
-Each cell line is imaged at two magnifications (10× and 20×) using two channels:
+Each cell line is imaged at 20× magnification under healthy and unhealthy conditions, using two channels:
 
 - Phase contrast
 - Nuclear fluorescence
@@ -17,6 +17,12 @@ Each cell line is imaged at two magnifications (10× and 20×) using two channel
 All sequences are annotated in TrackMate (Fiji) and provided at four GAP factors (1, 2, 4, and 8) to simulate progressively lower temporal resolutions.
 
 This repository contains the pipeline that prepares the dataset from the raw TrackMate XML annotations and the microscopy frames.
+
+## Dataset Access
+
+- **Zenodo (v2, current):** https://doi.org/10.5281/zenodo.25428119 — the 20× sequences described in our paper.
+- **Zenodo (v1):** https://doi.org/10.5281/zenodo.20186357 — the earlier version, which also includes 10× sequences.
+- **Project website:** https://davislab.github.io/LFCT-dataset — browse each cell line and download individual sequences.
 
 ## Directory Structure
 
@@ -38,10 +44,14 @@ LFCT-pipeline/
 ```
 
 - `Code/`: Python scripts for each step of the pipeline.
-- `Input/`: Example data — TrackMate XML and microscopy frames for FLD_3 (MDA-MB-231, 20×).
+- `Input/`: Example data — TrackMate XML and microscopy frames for FLD_3 (MDA-MB-231, 20×). The XML covers all 385 frames of the sequence, but only the first 61 image frames are included here to keep the repository small. The full sequences are available on Zenodo.
 - `Output/`: Generated CSV files and lineage tree PNGs. Videos are produced locally when the pipeline is run.
 - `run_all.sh`: Runs all four scripts in order.
 - `requirements.txt`: Python dependencies.
+
+## Frame Numbering
+
+Image files are numbered from 1, while TrackMate XML frames are numbered from 0. The image `pc_001.tif` corresponds to `FRAME=0`, `pc_002.tif` to `FRAME=1`, and so on. The phase-contrast (`pc_`) and fluorescence (`rfp_`) images follow the same numbering.
 
 ## Pipeline
 
@@ -84,3 +94,29 @@ The phase contrast and nuclear fluorescence frames are merged into a single vide
 - Frame rate: 5 fps
 
 Script: `04_video.py`
+
+## Citation
+
+If you use this code or the LFCT dataset in your research, please cite:
+
+```
+@article{gachloo2026lfct,
+  title   = {{LFCT}: A Benchmark Dataset for Low-Frame-Rate Cell Tracking in Long-Term Live-Cell Microscopy},
+  author  = {Gachloo, Mina and Biswas, Tirthankar and Lu, Xiaoming and Greene, Caroline M. and Hargett, Chandler K. and Simancik, Katelyn R. and Birtwistle, Marc R. and Iuricich, Federico},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.05.30.728955}
+}
+```
+
+If you build on our work on low-frame-rate cell tracking, please also cite:
+
+```
+@inproceedings{gachloo2025lowframerate,
+  title     = {Low-Frame-Rate Cell Tracking: Unmet Needs and Future Directions},
+  author    = {Gachloo, Mina and Nangineedi, Akhila and Partovi, Mahsa and Alam, Fardifa Fathmiul and Chu, Tzu-Yu and Schvaneveldt, James and Lu, Xiaoming and Biswas, Tirthankar and Birtwistle, Marc R. and Iuricich, Federico},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
+  pages     = {4729--4738},
+  year      = {2025}
+}
+```
